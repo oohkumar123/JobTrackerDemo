@@ -1,0 +1,59 @@
+<%- include("./partials/head.ejs") %>
+<div class="add">
+    
+    <%- include("./partials/job-list-title-drop.ejs", {title:'Add Job', dropdown: false, length: false}); %>
+    
+    <form action="/doadd" method="post">
+        <div class="content" style="display: flex;">
+            <ul>
+                <li class="job-title">
+                    <label>Job Title: </label><input type="text" name="jobTitle" value="" />
+                </li>
+                <li class="company-name">
+                    <label>Company: </label><input type="text" name="companyName" value=""/>
+                </li>
+                <li class="job-link">
+                    <label>Job  Link: </label><input type="text" name="jobLink" value="" />
+                </li>
+                <li class="job-requirements">
+                    <label>Job Reqs: </label>
+                    <ul class="checks">
+                        <% reqs.forEach ((req, i)=>{ %>
+                            <li><input type="checkbox" id="check" name="reqs[]" value="<%= req %>"> <%= req %></li>
+                        <% }) %>
+                    </ul>
+                </li>
+                <li class="job-activity">
+                    <label>Job Activity: </label>
+                    <ul class="radios">
+                        <% acts.forEach ((act, i)=>{ %>
+                            <li><input type="radio" id="radio" name="acts" value="<%= act %>" <% if (act=='applied') {%> checked <% } %>> <%= act %></li>
+                        <% }) %>
+                    </ul>
+                </li>
+                <li class="job-locs">
+                    <label>Job Locations: </label>
+                    <ul class="radios">
+                        <% locs.forEach ((loc, i)=>{ %>
+                            <li><input type="radio" id="radio" name="locs" value="<%= loc %>"> <%= loc %></li>
+                        <% }) %>
+                    </ul>
+                </li>
+            </ul>
+            <div class="notes">
+                <div class="notes-area">
+                    <textarea name="notes" id="notes" cols="30" rows="10" placeholder="Notes"></textarea>
+                </div>
+                <div class="recruiter-area">
+                    <label>Recruiter Name: </label><input type="text" name="recruiterName">
+                    <label>Recruiter Contact: </label><input type="text" name="recruiterContact">
+                    <label>Salary Range: </label><input type="text" name="salaryRange">
+                </div>
+            </div>
+        </div>
+        <div class="submit">
+            <input type="submit" name="submit" value="Submit">
+        </div>
+    </form>
+</div>
+<%- include("./partials/footer.ejs") %>

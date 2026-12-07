@@ -1,0 +1,37 @@
+<%- include("./partials/head.ejs"); %>
+<div class="jobs">
+    
+    <%- include("./partials/job-list-title-drop.ejs", {title:'Todays Jobs', dropdown: false, length: jobList?.length}); %>
+    
+    <% if (jobList?.length > 0) { %> 
+        <% jobList.forEach(job => { %>
+            <div class="job-row">
+                <ul>
+                    <li class="date"><h3><%= moment(new Date(job.date)).format('MM/D/YYYY'); %></h3></li>
+                    <li class="company-name"><%= job.jobTitle %> <span>- <%= job.companyName %></span></li>
+                    <li class="job-description"><a href="<%= safeLink(job.jobLink) %>" rel="noopener" target="_blank">Link to JD</a></li>
+                    <li class="job-notes"><% String(job.notes || '').split(/\r\n|\r|\n/).forEach((line, i) => { %><% if (i) { %><br><% } %><%= line %><% }) %></li>
+                    <% if(typeof job.reqs !== 'undefined'){ %>
+                        <li class="job-requirements">
+                            <ul>
+                                <% job.reqs.forEach(req => { %>
+                                    <li><%= req %></li>
+                                <% }) %>
+                            </ul>
+                        </li>
+                    <% } %>
+                    <% if(typeof job.acts !== 'undefined'){ %>
+                        <li class="job-status">
+                            <ul>
+                                <li><%= job.acts %></li>
+                            </ul>
+                        </li>
+                    <% } %>
+                </ul>
+            </div>
+        <% }) %> 
+    <% } else { %>
+        <p>There are no blogs to display......</p>
+    <% } %>
+</div>
+<%- include("./partials/footer.ejs") %>

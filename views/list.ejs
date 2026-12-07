@@ -1,0 +1,77 @@
+<%- include("./partials/head.ejs") %>
+<div class="jobs-list">
+    <%- include("./partials/job-list-title-drop.ejs", {title:'Full Job List', dropdown: true, length: jobList?.length}); %>
+   
+    <% if (jobList?.length > 0) { %> 
+        <script>
+            window.addEventListener("load", (event) => {
+                document.querySelector('#check-all').addEventListener('click', ({target})=>{
+                    let checks = document.querySelectorAll('.checks .archive-item');
+                    if (target.checked) {
+                        checks.forEach((item)=>item.checked = true);
+                    } else {
+                        checks.forEach((item)=>item.checked = false);
+                    }
+                });
+                
+                document.querySelector('#archive').addEventListener('click', async ()=>{
+                    let archiveItems = document.querySelectorAll('.archive-item:checked');
+                    let data = []
+                    
+                    archiveItems.forEach((item)=>{
+                        data.push(item.dataset.id);
+                    })
+                    
+                    await fetch('/api/archive', {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify( data )
+                    });
+                    window.location.href = '/list';
+                })
+            });
+
+        </script>
+        <div class="jobs-content">
+            <table class="job-table">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="check-all"></th>
+                        <th><a href="/list/sort/date">Date</a></th>
+                        <th><a href="/list/sort/companyName">Company</a></th>
+                        <th><a href="/list/sort/jobTitle">Title</a></th>
+                        <th>Desc</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                <% jobList?.forEach(job => { %>
+                    <tr>
+                        <td class="checks"><input type="checkbox" class="archive-item" name="archiveItem" data-id="<%= job._id %>"></td>
+                        <td class="date"><%= moment(new Date(job.date)).format('MM/D/YYYY'); %></td>
+                        <td class="company-name"><%= job.companyName %></td>
+                        <td class="job-title"><%= job.jobTitle %></td>
+                        <td class="job-link"><a href="<%= safeLink(job.jobLink) %>" rel="noopener">Link</a></td>
+                        <td class="edit">
+                            <a href="/edit?id=<%= job._id %>">edit</a> | 
+                            <a href="/delete?id=<%= job._id %>" onclick="return confirm('Are you sure?')">delete</a>
+                        </td>
+                    </tr>
+                <% }) %>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="6" class="archive vis">
+                            <input type="submit" name="archive" id="archive" value="Archive">
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    <% } else { %>
+        <p>There are no jobs to display yet.</p>
+    <% } %>
+</div>
+<%- include("./partials/footer.ejs") %>

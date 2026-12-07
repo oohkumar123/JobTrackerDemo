@@ -1,0 +1,28 @@
+{
+  "name": "job-tracker",
+  "version": "1.0.0",
+  "description": "A job application tracker built with Express, EJS and MongoDB",
+  "main": "index.js",
+  "scripts": {
+    "serve": "node index.js",
+    "dev": "nodemon -q index.js",
+    "test": "vitest run",
+    "test:report": "node scripts/test-report.cjs",
+    "build:demo": "node scripts/test-report.cjs && node demo/build.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "moment": "^2.29.4",
+    "mongodb": "^6.1.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.2.7",
+    "vitest": "^3.2.7"
+  }
+}

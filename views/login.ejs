@@ -1,0 +1,22 @@
+<%- include("./partials/head.ejs") %>
+<div class="add">
+    
+    <%- include("./partials/job-list-title-drop.ejs", {title:'Login', dropdown: false, length: false}); %>
+
+    <form action="/login" method="post">
+        <div class="content" style="display: flex;">
+            <ul>
+                <li class="job-title">
+                    <label>Username: </label><input type="text" name="username" autocomplete="username" required />
+                </li>
+                <li class="company-name">
+                    <label>Password: </label><input type="password" name="password" autocomplete="current-password" required />
+                </li>
+            </ul>
+        </div>
+        <div class="submit">
+            <input type="submit" name="submit" value="Submit">
+        </div>
+    </form>
+</div>
+<%- include("./partials/footer.ejs") %>
